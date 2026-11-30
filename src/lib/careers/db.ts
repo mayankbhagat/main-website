@@ -58,6 +58,7 @@ async function getDb(): Promise<D1Database> {
           department TEXT NOT NULL,
           work_type TEXT NOT NULL,
           employment_type TEXT NOT NULL DEFAULT 'Full-time',
+          experience TEXT NOT NULL DEFAULT '',
           location TEXT NOT NULL,
           status TEXT NOT NULL DEFAULT 'open',
           description TEXT NOT NULL,
@@ -80,10 +81,15 @@ async function getDb(): Promise<D1Database> {
         )`),
       ])
       .then(async () => {
-        // Jobs tables created before employment type existed get the column added once (existing jobs = Full-time)
+        // Jobs tables created before these fields existed get the columns added once
+        // (existing jobs = Full-time, experience empty until HR fills it in)
         const { results } = await db!.prepare("PRAGMA table_info(jobs)").all<{ name: string }>();
-        if (!results.some((c) => c.name === "employment_type")) {
+        const has = (name: string) => results.some((c) => c.name === name);
+        if (!has("employment_type")) {
           await db!.prepare("ALTER TABLE jobs ADD COLUMN employment_type TEXT NOT NULL DEFAULT 'Full-time'").run();
+        }
+        if (!has("experience")) {
+          await db!.prepare("ALTER TABLE jobs ADD COLUMN experience TEXT NOT NULL DEFAULT ''").run();
         }
       })
       .catch((err) => {
@@ -107,6 +113,7 @@ interface JobRow {
   department: string;
   work_type: string;
   employment_type: string | null;
+  experience: string | null;
   location: string;
   status: string;
   description: string;
@@ -121,6 +128,7 @@ const toJob = (r: JobRow): Job => ({
   department: r.department,
   workType: r.work_type as WorkType,
   employmentType: (r.employment_type === "Part-time" ? "Part-time" : "Full-time") as EmploymentType,
+  experience: r.experience ?? "",
   location: r.location,
   status: r.status as JobStatus,
   description: r.description,
@@ -184,10 +192,10 @@ export async function createJob(input: JobInput): Promise<Job> {
   const job: Job = { id: crypto.randomUUID(), ...input, createdAt: now, updatedAt: now };
   await db
     .prepare(
-      `INSERT INTO jobs (id, job_code, title, department, work_type, employment_type, location, status, description, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO jobs (id, job_code, title, department, work_type, employment_type, experience, location, status, description, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
-    .bind(job.id, job.jobCode, job.title, job.department, job.workType, job.employmentType, job.location, job.status, job.description, now, now)
+    .bind(job.id, job.jobCode, job.title, job.department, job.workType, job.employmentType, job.experience, job.location, job.status, job.description, now, now)
     .run();
   return job;
 }
@@ -198,10 +206,10 @@ export async function updateJob(id: string, input: JobInput): Promise<Job | null
   const now = Date.now();
   const res = await db
     .prepare(
-      `UPDATE jobs SET job_code = ?, title = ?, department = ?, work_type = ?, employment_type = ?, location = ?, status = ?, description = ?, updated_at = ?
+      `UPDATE jobs SET job_code = ?, title = ?, department = ?, work_type = ?, employment_type = ?, experience = ?, location = ?, status = ?, description = ?, updated_at = ?
        WHERE id = ?`
     )
-    .bind(input.jobCode, input.title, input.department, input.workType, input.employmentType, input.location, input.status, input.description, now, id)
+    .bind(input.jobCode, input.title, input.department, input.workType, input.employmentType, input.experience, input.location, input.status, input.description, now, id)
     .run();
   if (!res.meta?.changes) return null;
   const row = await db.prepare("SELECT * FROM jobs WHERE id = ?").bind(id).first<JobRow>();

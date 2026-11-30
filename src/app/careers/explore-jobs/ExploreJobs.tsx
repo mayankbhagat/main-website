@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { MapPin, ChevronLeft, ChevronRight, ChevronDown, ArrowRight } from "lucide-react";
+import { MapPin, Award, ChevronLeft, ChevronRight, ChevronDown, ArrowRight } from "lucide-react";
 import { DEPARTMENT_SUGGESTIONS, WORK_TYPES, WORK_TYPE_LABELS, applyHref, jobHref, type WorkType } from "@/lib/careers/types";
 import sub from "../CareersSub.module.css";
 import styles from "./ExploreJobs.module.css";
@@ -13,6 +13,7 @@ export interface JobRow {
   department: string;
   workType: WorkType;
   location: string;
+  experience: string;
 }
 
 export interface Filters {
@@ -225,7 +226,12 @@ export default function ExploreJobs({ jobs, initial, initialPage }: { jobs: JobR
                     <Link href={jobHref(job.jobCode)} className={styles.row}>
                       <span className={styles.rowMain}>
                         <span className={styles.rowTitle}>{job.title}</span>
-                        <span className={styles.rowLoc}><MapPin size={20} strokeWidth={1.75} /> {job.location}</span>
+                        <span className={styles.rowFacts}>
+                          <span className={styles.rowLoc}><MapPin size={20} strokeWidth={1.75} /> {job.location}</span>
+                          {job.experience && (
+                            <span className={styles.rowLoc}><Award size={20} strokeWidth={1.75} /> {job.experience}</span>
+                          )}
+                        </span>
                         <span className={styles.rowMeta}>
                           {job.department} · {WORK_TYPE_LABELS[job.workType]} · {job.jobCode}
                         </span>

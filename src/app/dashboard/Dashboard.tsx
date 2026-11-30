@@ -45,6 +45,7 @@ const emptyForm = (jobCode = ""): JobInput => ({
   department: "",
   workType: "Hybrid",
   employmentType: "Full-time",
+  experience: "",
   location: "",
   status: "open",
   description: "",
@@ -176,8 +177,8 @@ export default function Dashboard({ email, initialJobs, loadError }: { email: st
 
   const openEdit = (job: Job) => {
     setEditing(job);
-    const { jobCode, title, department, workType, employmentType, location, status, description } = job;
-    setForm({ jobCode, title, department, workType, employmentType, location, status, description });
+    const { jobCode, title, department, workType, employmentType, experience, location, status, description } = job;
+    setForm({ jobCode, title, department, workType, employmentType, experience, location, status, description });
     setFieldErrors({});
     setFormError("");
     setJdTab("write");
@@ -186,8 +187,8 @@ export default function Dashboard({ email, initialJobs, loadError }: { email: st
 
   const openDuplicate = (job: Job) => {
     setEditing(null);
-    const { title, department, workType, employmentType, location, description } = job;
-    setForm({ jobCode: suggestJobCode(jobs), title, department, workType, employmentType, location, status: "open", description });
+    const { title, department, workType, employmentType, experience, location, description } = job;
+    setForm({ jobCode: suggestJobCode(jobs), title, department, workType, employmentType, experience, location, status: "open", description });
     setFieldErrors({});
     setFormError("");
     setJdTab("write");
@@ -573,6 +574,18 @@ export default function Dashboard({ email, initialJobs, loadError }: { email: st
                   </div>
                   {fieldErrors.employmentType && <small>{fieldErrors.employmentType}</small>}
                 </div>
+
+                <label className={styles.field}>
+                  <span>Required experience <em>*</em></span>
+                  <input
+                    className={fieldErrors.experience ? styles.invalid : ""}
+                    value={form.experience}
+                    onChange={(e) => setField("experience", e.target.value)}
+                    placeholder="e.g. 3–5 years"
+                    maxLength={40}
+                  />
+                  {fieldErrors.experience ? <small>{fieldErrors.experience}</small> : <i>Shown on the job page and in Explore Jobs.</i>}
+                </label>
 
                 <label className={styles.field}>
                   <span>Location <em>*</em></span>

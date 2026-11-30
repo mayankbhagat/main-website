@@ -262,6 +262,12 @@
   transition: color 0.15s ease;
 }
 
+.rowFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+}
+
 .rowLoc {
   display: inline-flex;
   align-items: center;

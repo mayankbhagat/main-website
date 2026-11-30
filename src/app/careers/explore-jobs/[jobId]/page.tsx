@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, BriefcaseBusiness, House, Hash, CalendarClock, CircleArrowLeft, CircleAlert, ArrowRight } from "lucide-react";
+import { MapPin, BriefcaseBusiness, House, Award, Hash, CalendarClock, CircleArrowLeft, CircleAlert, ArrowRight } from "lucide-react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import JobDescription, { jdExcerpt } from "../../../components/JobDescription/JobDescription";
@@ -85,9 +85,12 @@ export default async function JobDetailPage({ params }: PageProps<"/careers/expl
               <dl className={styles.facts}>
                 <div><dt><BriefcaseBusiness size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Employment type</span></dt><dd>{job.employmentType}</dd></div>
                 <div><dt><House size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Work type</span></dt><dd>{WORK_TYPE_LABELS[job.workType]}</dd></div>
-                <div><dt><Hash size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Job ID</span></dt><dd>{job.jobCode}</dd></div>
+                <div><dt><Hash size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Job ID</span></dt><dd className={styles.code}>{job.jobCode}</dd></div>
                 <div><dt><MapPin size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Location</span></dt><dd>{job.location}</dd></div>
                 <div><dt><CalendarClock size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Posted on</span></dt><dd>{longDate(job.createdAt)}</dd></div>
+                {job.experience && (
+                  <div><dt><Award size={26} strokeWidth={1.6} /><span className={styles.srOnly}>Required experience</span></dt><dd>{job.experience}</dd></div>
+                )}
               </dl>
             </div>
 

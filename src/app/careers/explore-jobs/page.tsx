@@ -30,6 +30,7 @@ export default async function ExploreJobsPage({ searchParams }: PageProps<"/care
     department: j.department,
     workType: j.workType,
     location: j.location,
+    experience: j.experience,
   }));
 
   return (

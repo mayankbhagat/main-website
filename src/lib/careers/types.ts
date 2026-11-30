@@ -27,6 +27,8 @@ export interface Job {
   workType: WorkType;
   /** Full-time / Part-time: shown on the job page instead of the department */
   employmentType: EmploymentType;
+  /** Required experience as HR writes it, e.g. "3–5 years" */
+  experience: string;
   location: string;
   status: JobStatus;
   /** Job description (plain text with light formatting, see JobDescription component) */
@@ -36,7 +38,7 @@ export interface Job {
   updatedAt: number;
 }
 
-export type JobInput = Pick<Job, "jobCode" | "title" | "department" | "workType" | "employmentType" | "location" | "status" | "description">;
+export type JobInput = Pick<Job, "jobCode" | "title" | "department" | "workType" | "employmentType" | "experience" | "location" | "status" | "description">;
 
 /** Departments HR can pick in the dashboard; also the Department filter on Explore Jobs. */
 export const DEPARTMENT_SUGGESTIONS = [
@@ -69,6 +71,7 @@ export const JOB_CODE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/;
 const LIMITS = {
   title: [2, 120],
   department: [2, 60],
+  experience: [1, 40],
   location: [2, 120],
   description: [20, 20000],
 } as const;
@@ -87,6 +90,7 @@ export function validateJobInput(
     department: str("department").replace(/\s+/g, " "),
     workType: str("workType") as WorkType,
     employmentType: (str("employmentType") || "Full-time") as EmploymentType,
+    experience: str("experience").replace(/s+/g, " "),
     location: str("location").replace(/\s+/g, " "),
     status: (str("status") || "open") as JobStatus,
     description: (typeof src.description === "string" ? src.description : "").replace(/\r\n/g, "\n").trim(),
@@ -101,6 +105,7 @@ export function validateJobInput(
 
   len("title", "Open role");
   len("department", "Department");
+  len("experience", "Required experience");
   len("location", "Location");
   len("description", "Job description");
   if (!JOB_CODE_PATTERN.test(value.jobCode)) {
