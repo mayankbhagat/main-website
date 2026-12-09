@@ -318,7 +318,7 @@ export const PAGES: Record<string, PageSeo> = {
   "/resources/events": {
     title: "Events: Salesforce × Hadron Agentic ITSM Roundtable, Mumbai",
     description:
-      "Executive roundtable on agentic AI in IT service management with Salesforce and Hadron GBS, 2 December 2026 at Blah! BKC, Mumbai. Request your invitation.",
+      "Executive roundtable on agentic AI in IT service management with Salesforce and Hadron GBS, held on 2 December 2026 at Blah! BKC, Mumbai. Want to host an event with Hadron? Get in touch.",
     label: "Events",
   },
   "/resources/webinars": {

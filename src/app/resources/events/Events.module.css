@@ -53,6 +53,77 @@
   padding: 2.75rem 2.5rem;
 }
 
+/* Past event tile: dark banner on top, audience & hosts below, all in one card */
+.eventTile {
+  margin-top: 1.5rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.35);
+}
+
+.eventTile .banner {
+  border-radius: 0;
+}
+
+.eventTile .split {
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.doneBadge {
+  margin-left: auto;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(241, 121, 67, 0.16);
+  border: 1px solid rgba(241, 121, 67, 0.55);
+  color: #ffb48f;
+  letter-spacing: 0.08em;
+}
+
+/* Host an event CTA */
+.hostCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.25rem 2.5rem;
+  border-radius: 1.25rem;
+  background: #16325f;
+  color: #ffffff;
+}
+
+.hostCtaTitle {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.hostCtaText {
+  color: #cbd5e1;
+  line-height: 1.6;
+  max-width: 40rem;
+}
+
+.hostCta .bannerCta {
+  flex-shrink: 0;
+}
+
+@media (max-width: 48rem) {
+  .doneBadge {
+    margin-left: 0;
+  }
+
+  .hostCta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem 1.5rem;
+  }
+}
+
 .bannerKicker {
   display: flex;
   flex-wrap: wrap;
@@ -238,14 +309,14 @@
   margin-top: 1.25rem;
 }
 
-.host h4 {
+.host h5 {
   font-size: 1.05rem;
   font-weight: 700;
   color: #4f46e5;
   margin-bottom: 0.3rem;
 }
 
-.host h4 span {
+.host h5 span {
   font-weight: 600;
 }
 
